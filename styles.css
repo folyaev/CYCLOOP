@@ -1,110 +1,242 @@
 :root {
-    /* Define common colors and spacings for easy maintenance and consistency */
-    --active-color: #4CAF50; /* Green */
-    --inactive-color: #555; /* Dark grey */
-    --focus-color: #76FF03; /* Bright focus color */
-    --background-color: #f4f4f4; /* Light grey background */
-    --text-color: #333; /* Dark text color */
+    --active-color: #4caf50;
+    --active-color-strong: #2f8f4f;
+    --inactive-color: #616161;
+    --focus-color: #8bc34a;
+    --background-color: #eef3f8;
+    --panel-background: #ffffff;
+    --panel-border: #d7dee8;
+    --text-color: #1f2933;
+    --muted-text: #6b7785;
     --spacing-small: 10px;
     --spacing-medium: 15px;
     --spacing-large: 20px;
     --border-radius: 10px;
-  }
-  
-  body {
-      font-family: 'Arial', sans-serif;
-      background-color: var(--background-color);
-      color: var(--text-color);
-      margin: 0;
-      padding: var(--spacing-large);
-  }
-  
-  #rhythm-container {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: var(--spacing-medium);
-      margin-bottom: var(--spacing-large);
-  }
-  
-  .beat {
-      display: flex;
-      gap: var(--spacing-small);
-  }
-  
-  .subdivision {
-    /* Instead of a fixed width and height, use padding and min-width for flexibility */
-    min-width: 60px; /* This ensures that the boxes have a minimum size */
-    padding: 10px 15px; /* Add padding to make the content of the boxes look nice */
+}
+
+* {
     box-sizing: border-box; /* This ensures that padding is included in the width */
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #f7f9fc 0%, var(--background-color) 100%);
+    color: var(--text-color);
+    padding: var(--spacing-large);
+}
+
+.app-header {
+    max-width: 1200px;
+    margin: 0 auto var(--spacing-large);
+}
+
+.app-header h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    letter-spacing: 0.3px;
+}
+
+.app-header h1 span {
+    color: var(--muted-text);
+    font-weight: 500;
+}
+
+.app-header p {
+    margin: 0;
+    color: var(--muted-text);
+}
+
+.app-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: var(--spacing-medium);
+}
+
+.panel {
+    background: var(--panel-background);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-medium);
+    box-shadow: 0 4px 10px rgba(26, 32, 44, 0.05);
+}
+
+#lyrics-container {
+    display: grid;
+    gap: var(--spacing-medium);
+}
+
+#lyric-input {
+    width: 100%;
+    padding: var(--spacing-medium);
+    border-radius: var(--border-radius);
+    border: 2px solid #c9d5e2;
+    font-size: 1.05rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#lyric-input:focus {
+    outline: none;
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.2);
+}
+
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+    align-items: center;
+}
+
+button,
+select {
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+}
+
+button {
+    padding: 9px 14px;
+    background-color: var(--active-color);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    border: none;
+}
+
+button:hover {
+    background-color: var(--active-color-strong);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button.btn-secondary {
+    background: #546e7a;
+}
+
+button.btn-secondary:hover {
+    background: #455a64;
+}
+
+select {
+    padding: 9px 12px;
+    border: 1px solid #c9d5e2;
+    background: white;
+}
+
+#status-message {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+}
+
+.status.info {
+    color: #1565c0;
+}
+
+.status.success {
+    color: #2e7d32;
+}
+
+.status.warning {
+    color: #ef6c00;
+}
+
+.status.error {
+    color: #c62828;
+}
+
+#rhythm-container {
+    display: flex;
+    gap: var(--spacing-medium);
+    flex-wrap: wrap;
+}
+
+.beat {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(72px, 1fr));
+    gap: 8px;
+    padding: 8px;
+    background: #f8fbff;
+    border: 1px solid #deebf7;
+    border-radius: 8px;
+}
+
+.subdivision {
+    min-height: 52px;
+    padding: 8px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background-color: var(--inactive-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
-    color: white;
-    font-size: 1em;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    white-space: nowrap; /* Prevents the text from wrapping */
-    overflow: hidden; /* Ensures that the content does not spill out of the box */
-    text-overflow: ellipsis; /* Adds an ellipsis if the text is too long */
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .subdivision.active {
-    background-color: #4CAF50;
-    transform: scale(1.1);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    background-color: var(--active-color);
+    transform: translateY(-1px);
 }
 
-/* Add this to make sure the .beat elements can also grow as needed */
-.beat {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap; /* Allow the rhythm container to wrap onto the next line */
+.subdivision:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
 }
-  
-  .subdivision.main-beat {
-      font-weight: bold;
-      background-color: var(--inactive-color);
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
-  }
-  
-  #lyrics-container {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-top: var(--spacing-large);
-  }
-  
-  #lyric-input {
-      width: 80%;
-      max-width: 800px;
-      padding: var(--spacing-medium);
-      border-radius: var(--border-radius);
-      border: 2px solid var(--active-color);
-      font-size: 1.2em;
-      margin-top: var(--spacing-medium);
-      transition: border 0.3s, box-shadow 0.3s;
-  }
-  
-  #lyric-input:focus {
-      outline: none;
-      border-color: var(--focus-color);
-      box-shadow: 0 0 0 3px rgba(118, 255, 3, 0.5); /* Soft glow effect for focus */
-  }
-  
-  /* Responsive Design for smaller devices */
-  @media (max-width: 768px) {
-      .subdivision {
-          width: 50px;
-          height: 50px;
-          font-size: 0.8em;
-      }
-      
-      #lyric-input {
-          font-size: 1em;
-          padding: var(--spacing-small);
-      }
-  }
-  
+
+#recognizedText p,
+#rhymes p {
+    margin: 0;
+}
+
+#rhymes h3 {
+    margin: 0 0 10px;
+}
+
+#rhymes ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.rhyme-pagination {
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.rhyme-pagination span {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: var(--spacing-medium);
+    }
+
+    .beat {
+        grid-template-columns: repeat(4, minmax(58px, 1fr));
+        width: 100%;
+    }
+
+    .subdivision {
+        min-height: 48px;
+        font-size: 0.8rem;
+    }
+
+    button,
+    select {
+        width: 100%;
+    }
+}

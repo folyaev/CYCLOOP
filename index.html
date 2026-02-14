@@ -3,16 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cycloopus - Rap Flow Creator</title>
+    <title>CYCLOOP</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div id="rhythm-container">
-        <!-- The rhythm grid will be dynamically created here -->
-    </div>
-    <div id="lyrics-container">
-        <input type="text" id="lyric-input" placeholder="Type your lyrics here">
-    </div>
+    <header class="app-header">
+        <h1>CYCLOOP <span>Flow Creator</span></h1>
+        <p>Map words to rhythm and optionally capture voice input with rhyme hints.</p>
+    </header>
+
+    <main class="app-main">
+        <section id="lyrics-container" class="panel">
+            <input type="text" id="lyric-input" placeholder="Type your lyrics here">
+            <div class="controls-row">
+                <button id="startStopBtn" type="button">Start Listening</button>
+                <select id="speech-language" aria-label="Speech language">
+                    <option value="en-US">English (US)</option>
+                    <option value="ru-RU">Russian</option>
+                </select>
+                <button id="fetch-rhymes-btn" type="button">Rhymes for Last Word</button>
+                <button id="clear-btn" type="button" class="btn-secondary">Clear</button>
+            </div>
+        </section>
+
+        <section id="status-message" class="panel" aria-live="polite"></section>
+
+        <section class="panel">
+            <div id="rhythm-container"></div>
+        </section>
+
+        <section id="recognizedText" class="panel"></section>
+        <section id="rhymes" class="panel"></section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>

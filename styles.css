@@ -1,0 +1,110 @@
+:root {
+    /* Define common colors and spacings for easy maintenance and consistency */
+    --active-color: #4CAF50; /* Green */
+    --inactive-color: #555; /* Dark grey */
+    --focus-color: #76FF03; /* Bright focus color */
+    --background-color: #f4f4f4; /* Light grey background */
+    --text-color: #333; /* Dark text color */
+    --spacing-small: 10px;
+    --spacing-medium: 15px;
+    --spacing-large: 20px;
+    --border-radius: 10px;
+  }
+  
+  body {
+      font-family: 'Arial', sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: var(--spacing-large);
+  }
+  
+  #rhythm-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--spacing-medium);
+      margin-bottom: var(--spacing-large);
+  }
+  
+  .beat {
+      display: flex;
+      gap: var(--spacing-small);
+  }
+  
+  .subdivision {
+    /* Instead of a fixed width and height, use padding and min-width for flexibility */
+    min-width: 60px; /* This ensures that the boxes have a minimum size */
+    padding: 10px 15px; /* Add padding to make the content of the boxes look nice */
+    box-sizing: border-box; /* This ensures that padding is included in the width */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    white-space: nowrap; /* Prevents the text from wrapping */
+    overflow: hidden; /* Ensures that the content does not spill out of the box */
+    text-overflow: ellipsis; /* Adds an ellipsis if the text is too long */
+}
+
+.subdivision.active {
+    background-color: #4CAF50;
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Add this to make sure the .beat elements can also grow as needed */
+.beat {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; /* Allow the rhythm container to wrap onto the next line */
+}
+  
+  .subdivision.main-beat {
+      font-weight: bold;
+      background-color: var(--inactive-color);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  }
+  
+  #lyrics-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: var(--spacing-large);
+  }
+  
+  #lyric-input {
+      width: 80%;
+      max-width: 800px;
+      padding: var(--spacing-medium);
+      border-radius: var(--border-radius);
+      border: 2px solid var(--active-color);
+      font-size: 1.2em;
+      margin-top: var(--spacing-medium);
+      transition: border 0.3s, box-shadow 0.3s;
+  }
+  
+  #lyric-input:focus {
+      outline: none;
+      border-color: var(--focus-color);
+      box-shadow: 0 0 0 3px rgba(118, 255, 3, 0.5); /* Soft glow effect for focus */
+  }
+  
+  /* Responsive Design for smaller devices */
+  @media (max-width: 768px) {
+      .subdivision {
+          width: 50px;
+          height: 50px;
+          font-size: 0.8em;
+      }
+      
+      #lyric-input {
+          font-size: 1em;
+          padding: var(--spacing-small);
+      }
+  }
+  
